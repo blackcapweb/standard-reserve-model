@@ -56,6 +56,7 @@
   .fill-price { height: 100%; background: #639922; border-radius: 4px; }
   footer { margin-top: 32px; font-size: 12px; color: #6e6e6a; }
   footer a { color: #9c9c98; }
+  label .val { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -64,16 +65,16 @@
   <p class="sub">A small model of how the exit-fee auction and the entry-license auction move relative to each other. They don't have to move together — try both sliders.</p>
 
   <div class="field">
-    <label for="exitVol">Branches closing this week (% of network)</label>
+    <label for="exitVol">Branches closing this week (% of network): <span class="val" id="exitVolVal">20%</span></label>
     <input type="range" min="0" max="100" value="20" step="1" id="exitVol">
   </div>
 
   <div class="field">
-    <label for="demand">New branch demand (% of daily auction slots claimed)</label>
+    <label for="demand">New branch demand (% of daily auction slots claimed): <span class="val" id="demandVal">60%</span></label>
     <input type="range" min="0" max="100" value="60" step="1" id="demand">
   </div>
 
-  <div class="grid">
+  <div class="grid" aria-live="polite">
     <div class="card">
       <p class="label">Exit fee</p>
       <p class="value" id="feeOut">--</p>
@@ -104,6 +105,8 @@ function update() {
   var demand = parseInt(document.getElementById('demand').value);
   var fee = Math.round(exitVol * 0.6);
   var price = Math.round(demand * 0.9);
+  document.getElementById('exitVolVal').textContent = exitVol + '%';
+  document.getElementById('demandVal').textContent = demand + '%';
   document.getElementById('feeOut').textContent = fee + '%';
   document.getElementById('priceOut').textContent = price + '% of ceiling';
   document.getElementById('feeBar').style.width = fee + '%';
